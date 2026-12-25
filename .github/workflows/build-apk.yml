@@ -12,7 +12,7 @@ permissions:
 env:
   NDK_VERSION: "27.2.12479018"
   # Если задача не находится, поменяйте на :TMessagesProj_App:assembleAfatRelease
-  GRADLE_TASK: "assembleAfatRelease"
+  GRADLE_TASK: ":TMessagesProj_App:assembleAfatRelease"
 
 jobs:
   build:
@@ -44,7 +44,7 @@ jobs:
           echo "sdkmanager: $sdkmanager"
           test -x "$sdkmanager"
           yes | "$sdkmanager" --licenses >/dev/null || true
-          "$sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;${NDK_VERSION}" "cmake;3.22.1"
+          "$sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;${NDK_VERSION}" "cmake;3.22.1"
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -100,7 +100,7 @@ jobs:
         with:
           name: telegram-apk
           path: |
-            **/build/outputs/apk/**/*.apk
+            TMessagesProj_App/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
       - name: Publish OTA release (ota-latest)
